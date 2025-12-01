@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Biblioteca UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar__brand">UI Components</div>
+    <ul class="navbar__menu">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Componentes</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- Botones -->
+    <section>
+      <h2>Botones</h2>
+      <button class="btn btn--primary">Primario</button>
+      <button class="btn btn--secondary">Secundario</button>
+      <button class="btn" disabled>Deshabilitado</button>
+    </section>
+
+    <!-- Tarjeta -->
+    <section>
+      <h3>Tarjeta</h3>
+      <div class="card">
+        <h3>Título de la tarjeta</h3>
+        <p>Contenido de ejemplo dentro de una tarjeta visual.</p>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section>
+      <h2>Formulario</h2>
+      <form class="form">
+        <input type="text" placeholder="Nombre" required>
+        <select>
+          <option>Opción 1</option>
+          <option>Opción 2</option>
+        </select>
+        <label><input type="checkbox"> Acepto términos</label>
+        <button class="btn btn--primary">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Modal -->
+    <section>
+      <h2>Modal</h2>
+      <button class="btn btn--primary" onclick="openModal()">Abrir Modal</button>
+      <div class="modal" id="modal">
+        <div class="modal__content">
+          <span class="modal__close" onclick="closeModal()">&times;</span>
+          <p>Contenido del modal</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tooltip -->
+    <section>
+      <h2>Tooltip</h2>
+      <button class="btn tooltip" data-tooltip="Información adicional">Pasa el mouse</button>
+    </section>
+
+    <!-- Alertas -->
+    <section>
+      <h2>Alertas</h2>
+      <div class="alert alert--success">Éxito</div>
+      <div class="alert alert--danger">Error</div>
+      <div class="alert alert--warning">Advertencia</div>
+    </section>
+
+    <!-- Badge -->
+    <section>
+      <h2>Badge</h2>
+      <button class="btn">Notificaciones <span class="badge">3</span></button>
+    </section>
+
+    <!-- Acordeón -->
+    <section>
+      <h2>Acordeón</h2>
+      <details>
+        <summary>Haz clic para expandir</summary>
+        <p>Contenido del acordeón.</p>
+      </details>
+    </section>
+
+    <!-- Tabs -->
+    <section>
+      <h2>Tabs</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab(0)">Tab 1</button>
+        <button class="tab" onclick="showTab(1)">Tab 2</button>
+      </div>
+      <div class="tab-content" id="tab0">Contenido del Tab 1</div>
+      <div class="tab-content" id="tab1" style="display:none">Contenido del Tab 2</div>
+    </section>
+
+  </main>
+
+  <script>
+    function openModal() {
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    function showTab(index) {
+      document.querySelectorAll('.tab-content').forEach((el, i) => {
+        el.style.display = i === index ? 'block' : 'none';
+      });
+      document.querySelectorAll('.tab').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+    }
+  </script>
+</body>
+</html>
